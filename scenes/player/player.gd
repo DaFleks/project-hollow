@@ -19,6 +19,10 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	mouse_look(event)
 
+	#	Temporary ESC exit game
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()
+
 ############################
 # MOVEMENT INPUT #
 ############################

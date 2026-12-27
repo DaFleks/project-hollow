@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://lfcwg8nbmcgp"]
 
 [ext_resource type="Script" uid="uid://d3bwcr4825jks" path="res://scenes/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bepwhv1a174n6" path="res://scenes/levels/house.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c2ilqv3yd4rt8" path="res://scenes/player/player.tscn" id="3_jyhfs"]
 
 [node name="Main" type="Node3D" unique_id=1755776708]
 script = ExtResource("1_o5qli")
+
+[node name="House" parent="." unique_id=32341770 instance=ExtResource("2_sugp2")]
+
+[node name="Player" parent="." unique_id=1526044069 instance=ExtResource("3_jyhfs")]

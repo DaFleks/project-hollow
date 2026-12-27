@@ -1,5 +1,10 @@
 extends CharacterBody3D
 
+enum PlayerState {
+	EXPLORING,
+	INSPECTING
+}
+
 @export var move_speed: float = 3.0
 @export var gravity: float = 9.8
 @export var jump_force: float = 3
@@ -8,8 +13,10 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var focus_description: Label = $Hud/FocusDescription
+@onready var inspection_ui: CanvasLayer = $Hud/InspectionUi
 
 var focused_object: InspectableObject = null;
+var current_state: PlayerState = PlayerState.EXPLORING
 
 func _ready() -> void:
 	#	Hides the cursoor and keeps it centered
@@ -26,14 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	#	Interact (E)
 	if event.is_action_pressed("interact"):
-		#	Checking to see if the Interaction Ray collides with any object
-		if interaction_ray.is_colliding():
-			#	If it does, store the object in target
-			var target: Object = interaction_ray.get_collider()
-
-			#	Check to see if it's an Inspectable Object, if it is, call its examine function
-			if target is InspectableObject:
-				target.examine()
+		if is_instance_valid(focused_object): inspection_ui.open()
 
 	#	Temporary ESC exit game
 	if event.is_action_pressed("ui_cancel"):

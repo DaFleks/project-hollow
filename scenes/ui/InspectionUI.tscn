@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c1hy6rjp028ul"]
+
+[ext_resource type="Script" uid="uid://cdh8xlcwdbiw7" path="res://scenes/ui/inspection_ui.gd" id="1_qkpti"]
+
+[node name="InspectionUi" type="CanvasLayer" unique_id=1312445544]
+process_mode = 2
+script = ExtResource("1_qkpti")

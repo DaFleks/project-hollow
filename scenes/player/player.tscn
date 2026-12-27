@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cogaptc4r0r6n" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="PackedScene" uid="uid://bikw71w5usdmp" path="res://scenes/ui/hud.tscn" id="2_dovo2"]
+[ext_resource type="PackedScene" uid="uid://c1hy6rjp028ul" path="res://scenes/ui/InspectionUI.tscn" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.3
@@ -11,6 +12,9 @@ height = 1.8
 script = ExtResource("1_8afob")
 
 [node name="Hud" parent="." unique_id=568600993 instance=ExtResource("2_dovo2")]
+
+[node name="InspectionUi" parent="Hud" unique_id=1312445544 instance=ExtResource("3_gmlin")]
+visible = false
 
 [node name="Head" type="Node3D" parent="." unique_id=1747768875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)

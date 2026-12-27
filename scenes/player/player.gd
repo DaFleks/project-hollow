@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.002
 
 @onready var head: Node3D = $Head
+@onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 
 func _ready() -> void:
 	#	Hides the cursoor and keeps it centered
@@ -18,6 +19,17 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	mouse_look(event)
+
+	#	Interact (E)
+	if event.is_action_pressed("interact"):
+		#	Checking to see if the Interaction Ray collides with any object
+		if interaction_ray.is_colliding():
+			#	If it does, store the object in target
+			var target: Object = interaction_ray.get_collider()
+
+			#	Check to see if it's an Inspectable Object, if it is, call its examine function
+			if target is InspectableObject:
+				target.examine()
 
 	#	Temporary ESC exit game
 	if event.is_action_pressed("ui_cancel"):

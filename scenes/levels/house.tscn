@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c28kjhejsn5ye" path="res://scenes/objects/floor.tscn" id="1_mfwd8"]
 [ext_resource type="PackedScene" uid="uid://dctup47pjpttv" path="res://scenes/objects/wall.tscn" id="2_g6yoe"]
+[ext_resource type="PackedScene" uid="uid://badhtvu6ah7da" path="res://scenes/objects/inspectable_object.tscn" id="3_bbbus"]
 
 [node name="House" type="Node3D" unique_id=32341770]
 
@@ -18,3 +19,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9
 
 [node name="Wall4" parent="." unique_id=488830874 instance=ExtResource("2_g6yoe")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9000001, 0, 1.4156103e-07)
+
+[node name="InspectableObject" parent="." unique_id=1680066637 instance=ExtResource("3_bbbus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+description = "A very small box."

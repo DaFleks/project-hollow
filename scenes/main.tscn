@@ -10,3 +10,4 @@ script = ExtResource("1_o5qli")
 [node name="House" parent="." unique_id=32341770 instance=ExtResource("2_sugp2")]
 
 [node name="Player" parent="." unique_id=1526044069 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.544115, 0)

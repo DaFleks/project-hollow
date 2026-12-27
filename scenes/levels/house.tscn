@@ -1,7 +1,20 @@
 [gd_scene format=3 uid="uid://bepwhv1a174n6"]
 
 [ext_resource type="PackedScene" uid="uid://c28kjhejsn5ye" path="res://scenes/objects/floor.tscn" id="1_mfwd8"]
+[ext_resource type="PackedScene" uid="uid://dctup47pjpttv" path="res://scenes/objects/wall.tscn" id="2_g6yoe"]
 
 [node name="House" type="Node3D" unique_id=32341770]
 
 [node name="Floor" parent="." unique_id=55442988 instance=ExtResource("1_mfwd8")]
+
+[node name="Wall" parent="." unique_id=834600417 instance=ExtResource("2_g6yoe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1000001)
+
+[node name="Wall2" parent="." unique_id=939211841 instance=ExtResource("2_g6yoe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1000001)
+
+[node name="Wall3" parent="." unique_id=32653136 instance=ExtResource("2_g6yoe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9000001, 0, 1.4156103e-07)
+
+[node name="Wall4" parent="." unique_id=488830874 instance=ExtResource("2_g6yoe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9000001, 0, 1.4156103e-07)

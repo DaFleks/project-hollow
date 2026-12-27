@@ -33,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	#	Interact (E)
 	if event.is_action_pressed("interact"):
-		if is_instance_valid(focused_object): inspection_ui.open()
+		if is_instance_valid(focused_object): inspection_ui.open(focused_object)
 
 	#	Temporary ESC exit game
 	if event.is_action_pressed("ui_cancel"):

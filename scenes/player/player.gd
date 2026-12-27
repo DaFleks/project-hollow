@@ -7,6 +7,9 @@ extends CharacterBody3D
 
 @onready var head: Node3D = $Head
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
+@onready var focus_description: Label = $Hud/FocusDescription
+
+var focused_object: InspectableObject = null;
 
 func _ready() -> void:
 	#	Hides the cursoor and keeps it centered
@@ -16,6 +19,7 @@ func _physics_process(delta: float) -> void:
 	get_movement_input()
 	falling_gravity(delta)
 	move_and_slide()
+	update_focus()
 
 func _unhandled_input(event: InputEvent) -> void:
 	mouse_look(event)
@@ -77,3 +81,23 @@ func mouse_look(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
+
+func update_focus() -> void:
+	var new_object: InspectableObject = null
+
+	if interaction_ray.is_colliding():
+		#	If it does, store the object in target
+		var target: Object = interaction_ray.get_collider()
+
+		#	Check to see if it's an Inspectable Object, if it is, call its examine function
+		if target is InspectableObject:
+			new_object = target
+
+	if new_object != focused_object:
+		focused_object = new_object
+
+		if focused_object != null:
+			focus_description.text = focused_object.description
+			focus_description.show()
+		else:
+			focus_description.hide()

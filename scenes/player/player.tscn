@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2ilqv3yd4rt8"]
 
 [ext_resource type="Script" uid="uid://cogaptc4r0r6n" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://bikw71w5usdmp" path="res://scenes/ui/hud.tscn" id="2_dovo2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.3
@@ -9,10 +10,13 @@ height = 1.8
 [node name="Player" type="CharacterBody3D" unique_id=1526044069]
 script = ExtResource("1_8afob")
 
+[node name="Hud" parent="." unique_id=568600993 instance=ExtResource("2_dovo2")]
+
 [node name="Head" type="Node3D" parent="." unique_id=1747768875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=167372260]
+current = true
 
 [node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1930908128]
 target_position = Vector3(0, 0, -2)

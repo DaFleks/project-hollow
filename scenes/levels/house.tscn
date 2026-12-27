@@ -22,4 +22,4 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.90
 
 [node name="InspectableObject" parent="." unique_id=1680066637 instance=ExtResource("3_bbbus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-description = "A very small box."
+description = "A very very small box."
